@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
-Allow: /index.html
-Allow: /thank-you.html
 
 Sitemap: https://waterdamagerestorationnearme.online/sitemap.xml
