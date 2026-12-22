@@ -205,28 +205,34 @@
             <h2>Request Water Damage Help</h2>
             <p>Submit your details below and a local restoration expert will contact you immediately.</p>
           </div>
-          <form action="thank-you.html" method="GET">
+          <form id="lead-form" method="post">
             <div class="form-group">
               <label for="name">Name</label>
-              <input type="text" id="name" name="name" class="form-control" placeholder="John Doe" required>
+              <input type="text" id="name" name="name" class="form-control" placeholder="John Doe" autocomplete="name" maxlength="200" required>
             </div>
             <div class="form-group">
               <label for="phone">Phone Number</label>
-              <input type="tel" id="phone" name="phone" class="form-control" placeholder="(555) 000-0000" required>
+              <input type="tel" id="phone" name="phone" class="form-control" placeholder="(555) 000-0000" autocomplete="tel" pattern="[0-9+\(\)\s\-]{7,}" title="Use numbers only, for example (555) 000-0000" maxlength="40" required>
             </div>
             <div class="form-group">
               <label for="email">Email Address</label>
-              <input type="email" id="email" name="email" class="form-control" placeholder="john@example.com" required>
+              <input type="email" id="email" name="email" class="form-control" placeholder="john@example.com" autocomplete="email" maxlength="200" required>
             </div>
             <div class="form-group">
               <label for="city">City</label>
-              <input type="text" id="city" name="city" class="form-control" placeholder="Your City" required>
+              <input type="text" id="city" name="city" class="form-control" placeholder="Your City" maxlength="100" required>
             </div>
             <div class="form-group">
               <label for="happened">What Happened?</label>
-              <textarea id="happened" name="happened" class="form-control" placeholder="Describe the water leak, flooding level, or burst pipe details..." required></textarea>
+              <textarea id="happened" name="happened" class="form-control" placeholder="Describe the water leak, flooding level, or burst pipe details..." maxlength="1500" required></textarea>
+            </div>
+            <div style="position:absolute;left:-9999px" aria-hidden="true">
+              <label for="website">Leave this empty</label>
+              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
             </div>
             <button type="submit" class="btn btn-primary submit-btn" id="submit-btn">Request Water Damage Help</button>
+            <p id="form-status" role="status" style="margin-top:1rem;text-align:center;overflow-wrap:anywhere"></p>
+            <noscript><p>This form needs JavaScript. Please email leads@waterdamagerestorationnearme.online instead.</p></noscript>
           </form>
         </div>
       </div>
@@ -288,6 +294,44 @@
         faqItem.classList.toggle('active');
       });
     });
+
+    // Saves the request to SEO Command's lead inbox, then shows the thank-you page.
+    (function () {
+      const form = document.getElementById('lead-form');
+      const button = document.getElementById('submit-btn');
+      const status = document.getElementById('form-status');
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        const data = new FormData(form);
+        const get = key => String(data.get(key) || '').trim();
+        button.disabled = true;
+        status.textContent = 'Sending…';
+        try {
+          const response = await fetch('https://axxxqrbmzyqtjcuxqlum.supabase.co/functions/v1/lead-intake', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({
+              kind: 'form',
+              hostname: 'waterdamagerestorationnearme.online',
+              page_path: '/',
+              source: 'lead_form',
+              website: get('website'),
+              form: {
+                name: get('name'),
+                phone: get('phone'),
+                // The inbox keeps name, phone and message only, so city and email go in the message.
+                message: 'City: ' + get('city') + '\nEmail: ' + get('email') + '\n\n' + get('happened')
+              }
+            })
+          });
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          window.location.href = 'thank-you.html';
+        } catch (error) {
+          status.textContent = 'Sorry, that did not send. Please try again, or email leads@waterdamagerestorationnearme.online.';
+          button.disabled = false;
+        }
+      });
+    })();
   </script>
 </body>
 </html>
