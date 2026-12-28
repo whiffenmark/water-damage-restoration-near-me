@@ -35,7 +35,7 @@
     "description": "Fast help for leaks, flooding, burst pipes, storm damage, and emergency cleanup requests.",
     "potentialAction": {
       "@type": "ContactAction",
-      "target": "https://waterdamagerestorationnearme.online/#contact-form"
+      "target": "https://waterdamagerestorationnearme.online/#call"
     }
   }
   </script>
@@ -54,7 +54,7 @@
         💧 WaterDamage<span class="logo-span">Restoration</span>
       </a>
       <div class="nav-cta">
-        <a href="#contact-form" class="btn btn-primary" id="nav-cta-btn">Request Help</a>
+        <a href="#call" class="btn btn-primary" id="nav-cta-btn">Call for Help</a>
       </div>
     </div>
   </header>
@@ -67,7 +67,7 @@
           <h1>Water Damage Restoration Near Me</h1>
           <p>Fast help for leaks, flooding, burst pipes, storm damage, and emergency cleanup requests.</p>
           <div class="hero-actions">
-            <a href="#contact-form" class="btn btn-primary" id="hero-primary-cta">Request Water Damage Help</a>
+            <a href="#call" class="btn btn-primary" id="hero-primary-cta">Call for Water Damage Help</a>
             <a href="mailto:info@waterdamagerestorationnearme.online" class="btn btn-secondary" id="hero-secondary-cta">Email Us</a>
           </div>
         </div>
@@ -89,7 +89,7 @@
       <div class="container emergency-banner-content">
         <h2>Got Water Damage? Don't Wait.</h2>
         <p>Every minute water sits in your building, the risk of mold growth, structural compromise, and permanent degradation increases. Contact us immediately to request professional cleanup.</p>
-        <a href="#contact-form" class="btn btn-secondary" id="banner-cta">Submit Restoration Request Now</a>
+        <a href="#call" class="btn btn-secondary" id="banner-cta">Call for Restoration Help</a>
       </div>
     </section>
 
@@ -145,7 +145,7 @@
           <div class="step-card">
             <div class="step-number">1</div>
             <h3>Request Assistance</h3>
-            <p>Fill out our simple contact form or send us an email specifying the type of water issue you have.</p>
+            <p>Call for help, or send us an email specifying the type of water issue you have.</p>
           </div>
           <div class="step-card">
             <div class="step-number">2</div>
@@ -197,43 +197,15 @@
       </div>
     </section>
 
-    <!-- 7. Contact/Request Help Form -->
-    <section class="section form-section" id="contact-form">
+    <!-- 7. Call CTA Section -->
+    <section class="section form-section" id="call">
       <div class="container">
         <div class="form-wrapper">
           <div class="form-header">
-            <h2>Request Water Damage Help</h2>
-            <p>Submit your details below and a local restoration expert will contact you immediately.</p>
+            <h2>Call for Water Damage Help</h2>
+            <p>A local restoration provider can help by phone with leaks, flooding, burst pipes and cleanup.</p>
+            <p><strong>Phone contact coming soon</strong> &mdash; please check back shortly to call, or email <a href="mailto:info@waterdamagerestorationnearme.online">info@waterdamagerestorationnearme.online</a>.</p>
           </div>
-          <form id="lead-form" method="post">
-            <div class="form-group">
-              <label for="name">Name</label>
-              <input type="text" id="name" name="name" class="form-control" placeholder="John Doe" autocomplete="name" maxlength="200" required>
-            </div>
-            <div class="form-group">
-              <label for="phone">Phone Number</label>
-              <input type="tel" id="phone" name="phone" class="form-control" placeholder="(555) 000-0000" autocomplete="tel" pattern="[0-9+\(\)\s\-]{7,}" title="Use numbers only, for example (555) 000-0000" maxlength="40" required>
-            </div>
-            <div class="form-group">
-              <label for="email">Email Address</label>
-              <input type="email" id="email" name="email" class="form-control" placeholder="john@example.com" autocomplete="email" maxlength="200" required>
-            </div>
-            <div class="form-group">
-              <label for="city">City</label>
-              <input type="text" id="city" name="city" class="form-control" placeholder="Your City" maxlength="100" required>
-            </div>
-            <div class="form-group">
-              <label for="happened">What Happened?</label>
-              <textarea id="happened" name="happened" class="form-control" placeholder="Describe the water leak, flooding level, or burst pipe details..." maxlength="1500" required></textarea>
-            </div>
-            <div style="position:absolute;left:-9999px" aria-hidden="true">
-              <label for="website">Leave this empty</label>
-              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
-            </div>
-            <button type="submit" class="btn btn-primary submit-btn" id="submit-btn">Request Water Damage Help</button>
-            <p id="form-status" role="status" style="margin-top:1rem;text-align:center;overflow-wrap:anywhere"></p>
-            <noscript><p>This form needs JavaScript. Please email info@waterdamagerestorationnearme.online instead.</p></noscript>
-          </form>
         </div>
       </div>
     </section>
@@ -287,7 +259,7 @@
     </div>
   </footer>
 
-  <!-- Light JS Logic for FAQs & Form Submission Redirect -->
+  <!-- Light JS Logic for FAQs -->
   <script>
     document.querySelectorAll('.faq-question').forEach(button => {
       button.addEventListener('click', () => {
@@ -296,43 +268,6 @@
       });
     });
 
-    // Saves the request to SEO Command's lead inbox, then shows the thank-you page.
-    (function () {
-      const form = document.getElementById('lead-form');
-      const button = document.getElementById('submit-btn');
-      const status = document.getElementById('form-status');
-      form.addEventListener('submit', async event => {
-        event.preventDefault();
-        const data = new FormData(form);
-        const get = key => String(data.get(key) || '').trim();
-        button.disabled = true;
-        status.textContent = 'Sending…';
-        try {
-          const response = await fetch('https://axxxqrbmzyqtjcuxqlum.supabase.co/functions/v1/lead-intake', {
-            method: 'POST',
-            headers: { 'content-type': 'application/json' },
-            body: JSON.stringify({
-              kind: 'form',
-              hostname: 'waterdamagerestorationnearme.online',
-              page_path: '/',
-              source: 'lead_form',
-              website: get('website'),
-              form: {
-                name: get('name'),
-                phone: get('phone'),
-                // The inbox keeps name, phone and message only, so city and email go in the message.
-                message: 'City: ' + get('city') + '\nEmail: ' + get('email') + '\n\n' + get('happened')
-              }
-            })
-          });
-          if (!response.ok) throw new Error('HTTP ' + response.status);
-          window.location.href = 'thank-you.html';
-        } catch (error) {
-          status.textContent = 'Sorry, that did not send. Please try again, or email info@waterdamagerestorationnearme.online.';
-          button.disabled = false;
-        }
-      });
-    })();
   </script>
 </body>
 </html>
